@@ -307,6 +307,24 @@
 
     .clickable-player { color: #38bdf8; cursor: pointer; text-decoration: underline; }
     .clickable-player:hover { color: #7dd3fc; }
+
+    @media (max-width: 520px) {
+      .match-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .match-header-info {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .edit-btn-pos {
+        position: static;
+        transform: none;
+      }
+      .match-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -395,18 +413,18 @@
 
       <div class="rules-section">
         <h4>3. Zwischenrunde (Überkreuz-Duelle)</h4>
-        <p>Gespielt wird im Modus <strong>301 Single Out – Best of 3</strong>:</p>
+        <p>Gespielt wird im Modus <strong>301 Single Out – Best of 3</strong> gruppenübergreifend:</p>
         <ul>
-          <li>Sieger Gruppe A vs. Zweiter Gruppe B</li>
-          <li>Sieger Gruppe B vs. Zweiter Gruppe A</li>
-          <li>Dritter A vs. Vierter B & Dritter B vs. Vierter A</li>
+          <li>1. Gruppe A vs. 2. Gruppe B &amp; 1. Gruppe B vs. 2. Gruppe A</li>
+          <li>3. Gruppe A vs. 4. Gruppe B &amp; 3. Gruppe B vs. 4. Gruppe A</li>
+          <li>Weitere Plätze analog überkreuz zwischen Gruppe A und B</li>
         </ul>
       </div>
 
       <div class="rules-section">
-        <h4>4. Finals & Platzierungsspiele</h4>
+        <h4>4. Finals &amp; Platzierungsspiele</h4>
         <ul>
-          <li><strong>FINALE & PLATZIERUNGSSPIELE:</strong> Alle Duelle (Finale, Platz 3, Platz 5, Platz 7 etc.) im Modus <strong>Best of 3</strong>.</li>
+          <li><strong>FINALE &amp; PLATZIERUNGSSPIELE:</strong> Alle Duelle (Finale um Platz 1, Spiel um Platz 3, 5, 7, 9 usw. je nach Feldgröße) im Modus <strong>Best of 3</strong>.</li>
         </ul>
       </div>
 
@@ -418,7 +436,7 @@
   <div id="stats-modal" class="modal-overlay" onclick="if(event.target === this) toggleStatistics(false)">
     <div class="modal-content" style="max-width: 750px;">
       <button class="modal-close" onclick="toggleStatistics(false)">&times;</button>
-      <h2 style="color: #f59e0b; margin-bottom: 1rem; text-align: center;">🏆 Offizielle Turnierstatistik & Auswertung</h2>
+      <h2 style="color: #f59e0b; margin-bottom: 1rem; text-align: center;">🏆 Offizielle Turnierstatistik &amp; Auswertung</h2>
       <div id="stats-modal-body">Lade Statistik...</div>
       <button style="margin-top: 1.5rem; background: #f59e0b; color: #000;" onclick="toggleStatistics(false)">Statistik schließen</button>
     </div>
@@ -432,6 +450,6 @@
       document.getElementById('stats-modal').style.display = show ? 'flex' : 'none';
     }
   </script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>
