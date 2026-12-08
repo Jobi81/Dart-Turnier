@@ -328,7 +328,7 @@ async function generateGruppenphase() {
     else gruppeB.push(p);
   });
 
-  if (!confirm(`Gruppenphase A & B starten?\n\nGruppe A (${gruppeA.length} Spieler):\n${gruppeA.map((g,i)=>`${i+1}.${g.name}`).join('\n')}\n\nGruppe B (${gruppeB.length} Spieler):\n${gruppeB.map((g,i)=>`${i+1}.${g.name}`).join('\n')}`)) {
+  if (!confirm(`Gruppenphase A & B starten?\n\nGruppe A (${gruppeA.length} Spieler):\n${gruppeA.map((g,i)=>`${i+1}. ${g.name}`).join('\n')}\n\nGruppe B (${gruppeB.length} Spieler):\n${gruppeB.map((g,i)=>`${i+1}. ${g.name}`).join('\n')}`)) {
     return;
   }
 
@@ -470,65 +470,56 @@ async function generateFinals() {
     const m1 = zwMatches[i];
     const m2 = zwMatches[i + 1];
 
+    if (!m1 || !m2) continue;
+
+    const winner1 = m1.winner_id;
+    const loser1 = m1.winner_id === m1.player1_id ? m1.player2_id : m1.player1_id;
+    const winner2 = m2.winner_id;
+    const loser2 = m2.winner_id === m2.player1_id ? m2.player2_id : m2.player1_id;
+
     if (i === 0) {
-      const winner1 = m1.winner_id;
-      const loser1 = m1.winner_id === m1.player1_id ? m1.player2_id : m1.player1_id;
+      newMatches.push({
+        phase: 'finale',
+        round_number: 1,
+        player1_id: winner1,
+        player2_id: winner2,
+        board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
+        is_completed: false
+      });
+      boardToggle++;
 
-      if (m2) {
-        const winner2 = m2.winner_id;
-        const loser2 = m2.winner_id === m2.player1_id ? m2.player2_id : m2.player1_id;
-
-        newMatches.push({
-          phase: 'finale',
-          round_number: 1,
-          player1_id: winner1,
-          player2_id: winner2,
-          board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
-          is_completed: false
-        });
-        boardToggle++;
-
-        newMatches.push({
-          phase: 'platz_3',
-          round_number: 1,
-          player1_id: loser1,
-          player2_id: loser2,
-          board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
-          is_completed: false
-        });
-        boardToggle++;
-      }
+      newMatches.push({
+        phase: 'platz_3',
+        round_number: 1,
+        player1_id: loser1,
+        player2_id: loser2,
+        board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
+        is_completed: false
+      });
+      boardToggle++;
     } else {
-      const winner1 = m1.winner_id;
-      const loser1 = m1.winner_id === m1.player1_id ? m1.player2_id : m1.player1_id;
+      const topPlacement = 2 * i + 1;
+      const lowerPlacement = topPlacement + 2;
 
-      if (m2) {
-        const winner2 = m2.winner_id;
-        const loser2 = m2.winner_id === m2.player1_id ? m2.player2_id : m2.player1_id;
+      newMatches.push({
+        phase: `platz_${topPlacement}`,
+        round_number: 1,
+        player1_id: winner1,
+        player2_id: winner2,
+        board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
+        is_completed: false
+      });
+      boardToggle++;
 
-        const posWinner = i + 3;
-        const posLoser = i + 5;
-
-        newMatches.push({
-          phase: `platz_${posWinner}`,
-          round_number: 1,
-          player1_id: winner1,
-          player2_id: winner2,
-          board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
-          is_completed: false
-        });
-        boardToggle++;
-
-        newMatches.push({
-          phase: `platz_${posLoser}`,
-          round_number: 1,
-          player1_id: loser1,
-          player2_id: loser2,
-          board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
-          is_completed: false
-        });
-        boardToggle++;
-      }
+      newMatches.push({
+        phase: `platz_${lowerPlacement}`,
+        round_number: 1,
+        player1_id: loser1,
+        player2_id: loser2,
+        board: (boardToggle % 2 !== 0) ? 'Board 1' : 'Board 2',
+        is_completed: false
+      });
+      boardToggle++;
     }
   }
 
@@ -627,7 +618,7 @@ async function loadMatches() {
     if (m.phase === 'platz_3') phaseTitle = '🥉 SPIEL UM PLATZ 3';
     if (m.phase && m.phase.startsWith('platz_') && m.phase !== 'platz_3') {
       const pNum = m.phase.replace('platz_', '');
-      phaseTitle = `🎖️️ SPIEL UM PLATZ ${pNum} (BEST OF 3)`;
+      phaseTitle = `🎖 SPIEL UM PLATZ ${pNum} (BEST OF 3)`;
     }
 
     const isBoard2 = (m.board === 'Board 2');
